@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator — SGPA &amp; CGPA Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <svg class="brand-icon" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M0 26h11v14H0zm14-13h11v27H14zM28 0h12v40H28z"/></svg>
+                <div>
+                    <h1>Student Grade Calculator</h1>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <button type="button" id="openImportModalBtn" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span>Import Marksheet</span>
+                </button>
+                <button type="button" id="loadSampleBtn" aria-label="Sample Data" title="Sample Data" class="btn btn-ghost">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                        <path d="M3 3v5h5"/>
+                    </svg>
+                    <span>Sample Data</span>
+                </button>
+                <button type="button" id="exportCsvBtn" aria-label="Export CSV" title="Export CSV" class="btn btn-ghost">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>Export CSV</span>
+                </button>
+                <button type="button" id="themeToggleBtn" class="btn btn-icon" aria-label="Toggle dark mode" title="Toggle theme">
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-shell">
+        <div class="mode-bar">
+            <nav class="tabs" role="tablist" aria-label="Calculator Mode">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-sgpa" id="tab-sgpa" data-tab="sgpa">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="2" width="16" height="20" rx="0"/>
+                        <line x1="8" y1="6" x2="16" y2="6"/>
+                        <line x1="8" y1="10" x2="16" y2="10"/>
+                        <line x1="8" y1="14" x2="12" y2="14"/>
+                    </svg>
+                    <span>SGPA Calculator</span>
+                </button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-cgpa" id="tab-cgpa" data-tab="cgpa">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 3v18h18"/>
+                        <path d="m19 9-5 5-4-4-3 3"/>
+                    </svg>
+                    <span>CGPA Calculator</span>
+                </button>
+            </nav>
+        </div>
+
+        <main>
+            <!-- PANEL 1: SGPA CALCULATOR -->
+            <section id="panel-sgpa" class="tab-panel active" role="tabpanel" aria-labelledby="tab-sgpa">
+                <div class="dashboard-grid">
+                    <div class="main-column">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h2>Semester Subjects</h2>
+                                    <p class="card-desc">Enter marks or a direct grade for each subject.</p>
+                                </div>
+                                <div class="header-actions">
+                                    <button type="button" id="clearSubjectsBtn" class="btn btn-danger-ghost">Clear All</button>
+                                    <button type="button" id="addSubjectBtn" class="btn btn-primary">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <line x1="12" y1="5" x2="12" y2="19"/>
+                                            <line x1="5" y1="12" x2="19" y2="12"/>
+                                        </svg>
+                                        <span>Add Subject</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="subjectList" class="subject-list">
+                                <!-- Subject cards injected by script.js -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="summary-column">
+                        <div class="card summary-card">
+                            <div class="summary-header">
+                                <h2>SGPA Summary</h2>
+                                <span class="scale-pill">10.0 Scale</span>
+                            </div>
+
+                            <div class="gpa-wrap">
+                                <div class="gpa-track" aria-hidden="true"><div id="sgpaProgress"></div></div>
+                                <div class="gpa-value">
+                                    <span id="sgpaValue">0.00</span>
+                                    <small>/ 10</small>
+                                </div>
+                            </div>
+
+                            <div class="standing-wrap">
+                                <span id="sgpaStandingBadge" class="standing-badge">Add subjects to calculate</span>
+                            </div>
+
+                            <div class="stats-list">
+                                <div class="stat-item">
+                                    <span>Total Subjects</span>
+                                    <strong id="sgpaSubjectCount">0</strong>
+                                </div>
+                                <div class="stat-item">
+                                    <span>Total Credits</span>
+                                    <strong id="sgpaTotalCredits">0</strong>
+                                </div>
+                                <div class="stat-item">
+                                    <span>Credit Points (Σ C×G)</span>
+                                    <strong id="sgpaCreditPoints">0</strong>
+                                </div>
+                                <div class="stat-item highlight">
+                                    <span>Approx. Percentage</span>
+                                    <strong id="sgpaApproxPct">0.0%</strong>
+                                </div>
+                            </div>
+
+                            <button type="button" id="goToCgpaBtn" class="btn btn-accent btn-full">
+                                <span>Include in CGPA Calculator</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="card scale-ref-card">
+                            <h3>Grade Point Reference</h3>
+                            <div id="gradeScaleRef" class="scale-ref-grid">
+                                <!-- Populated by script.js -->
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- PANEL 2: CGPA CALCULATOR -->
+            <section id="panel-cgpa" class="tab-panel" role="tabpanel" aria-labelledby="tab-cgpa" hidden>
+                <div class="dashboard-grid">
+                    <div class="main-column">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h2>Semester-wise SGPA Records</h2>
+                                    <p class="card-desc">Enter the SGPA and credits for each completed semester.</p>
+                                </div>
+                                <div class="header-actions">
+                                    <button type="button" id="clearSemestersBtn" class="btn btn-danger-ghost">Clear All</button>
+                                    <button type="button" id="addSemesterBtn" class="btn btn-primary">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <line x1="12" y1="5" x2="12" y2="19"/>
+                                            <line x1="5" y1="12" x2="19" y2="12"/>
+                                        </svg>
+                                        <span>Add Semester</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="include-current-bar">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="includeCurrentSemCheck" checked>
+                                    <span>Include Current Semester from SGPA tab</span>
+                                </label>
+                                <span class="current-sem-pill" id="currentSemPreview">0.00 SGPA · 0 Credits</span>
+                            </div>
+
+                            <div class="table-wrap">
+                                <table class="course-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Semester</th>
+                                            <th class="col-credits">SGPA (0–10)</th>
+                                            <th class="col-credits">Credits</th>
+                                            <th class="col-points">Credit Pts</th>
+                                            <th class="col-actions"><span class="sr-only">Remove</span></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="semesterList">
+                                        <!-- Rows injected by script.js -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="summary-column">
+                        <div class="card summary-card">
+                            <div class="summary-header">
+                                <h2>CGPA Summary</h2>
+                                <span class="scale-pill">Cumulative</span>
+                            </div>
+
+                            <div class="gpa-wrap">
+                                <div class="gpa-track" aria-hidden="true"><div id="cgpaProgress"></div></div>
+                                <div class="gpa-value">
+                                    <span id="cgpaValue">0.00</span>
+                                    <small>/ 10</small>
+                                </div>
+                            </div>
+
+                            <div class="standing-wrap">
+                                <span id="cgpaStandingBadge" class="standing-badge">Add semesters to calculate</span>
+                            </div>
+
+                            <div class="stats-list">
+                                <div class="stat-item">
+                                    <span>Semesters Included</span>
+                                    <strong id="cgpaSemCount">0</strong>
+                                </div>
+                                <div class="stat-item">
+                                    <span>Cumulative Credits</span>
+                                    <strong id="cgpaTotalCredits">0</strong>
+                                </div>
+                                <div class="stat-item">
+                                    <span>Cumulative Credit Points</span>
+                                    <strong id="cgpaTotalCreditPoints">0.00</strong>
+                                </div>
+                                <div class="stat-item highlight">
+                                    <span>Equivalent Percentage (×10)</span>
+                                    <strong id="cgpaApproxPct">0.0%</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Calculation Formula</h3>
+                            <p class="formula-box">
+                                <strong>SGPA</strong> = Σ(Subject Credits × Grade Point) / Σ(Subject Credits)<br>
+                                <strong>CGPA</strong> = Σ(Semester SGPA × Semester Credits) / Σ(Semester Credits)
+                            </p>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- IMPORT MARKSHEET MODAL -->
+    <div id="importModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="importModalTitle" hidden>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <h2 id="importModalTitle">Import Marksheet (PDF or Screenshot)</h2>
+                    <p class="card-desc">Upload a marksheet PDF or screenshot to automatically extract and fill assessment marks.</p>
+                </div>
+                <button type="button" id="closeImportModalBtn" class="btn-remove" aria-label="Close modal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload marksheet PDF or image">
+                    <input type="file" id="marksheetFileInput" accept=".pdf,image/png,image/jpeg,image/webp" hidden>
+                    <svg class="drop-zone-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="12" y1="18" x2="12" y2="12"/>
+                        <polyline points="9 15 12 12 15 15"/>
+                    </svg>
+                    <p class="drop-zone-title">Click to upload or drag &amp; drop</p>
+                    <p class="drop-zone-sub">Supports PDF marksheets and PNG / JPG / WebP screenshots</p>
+                </div>
+
+                <div id="ocrProgressWrap" class="ocr-progress-wrap" hidden>
+                    <div class="ocr-progress-meta">
+                        <span id="ocrStatusText">Reading marksheet...</span>
+                        <span id="ocrPercentText">0%</span>
+                    </div>
+                    <div class="ocr-progress-track">
+                        <div id="ocrProgressBar" class="ocr-progress-bar"></div>
+                    </div>
+                </div>
+
+                <div id="importConfigGrid" class="import-config-grid" hidden>
+                    <div class="subject-field">
+                        <label for="importTargetSelect">Apply To</label>
+                        <select id="importTargetSelect" class="field-select"></select>
+                    </div>
+                    <div class="subject-field" id="importNewNameWrap">
+                        <label for="importSubjectName">Subject Name</label>
+                        <input type="text" id="importSubjectName" placeholder="e.g. Computer Networks">
+                    </div>
+                    <div class="subject-field">
+                        <label for="importSubjectType">Subject Type (Auto-detected)</label>
+                        <select id="importSubjectType" class="field-select">
+                            <option value="theory">Theory Subject</option>
+                            <option value="hybrid">Hybrid Subject</option>
+                            <option value="practical">Practical Subject</option>
+                            <option value="mcq">MCQ Subject</option>
+                        </select>
+                    </div>
+                    <div class="subject-field" id="importNewCreditsWrap">
+                        <label for="importSubjectCredits">Credits</label>
+                        <input type="number" id="importSubjectCredits" min="0" max="20" step="0.5" value="3">
+                    </div>
+                </div>
+
+                <div id="importPreviewWrap" class="import-preview-wrap" hidden>
+                    <div class="assessment-header">
+                        <span class="assessment-title">Review Extracted Marks</span>
+                        <span id="importMatchSummary" class="assessment-total">0 / 0 matched</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="assessment-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-sr">#</th>
+                                    <th>Exam Name</th>
+                                    <th class="col-num">Extracted</th>
+                                    <th class="col-num">Max Marks</th>
+                                    <th class="col-num">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="importPreviewBody"></tbody>
+                        </table>
+                    </div>
+
+                    <details class="raw-text-details">
+                        <summary>View extracted text / paste manually</summary>
+                        <textarea id="rawExtractedText" rows="5" placeholder="Extracted text appears here. You can also paste marksheet text and click Re-Parse."></textarea>
+                        <button type="button" id="reparseTextBtn" class="btn btn-ghost btn-sm">Re-Parse Text</button>
+                    </details>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" id="cancelImportBtn" class="btn btn-ghost">Cancel</button>
+                <button type="button" id="applyImportBtn" class="btn btn-accent" disabled>Apply Marks to Subject</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
